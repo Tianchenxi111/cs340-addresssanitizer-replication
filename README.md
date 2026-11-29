@@ -1,62 +1,31 @@
-田晨曦 1240021771
-刘语哲 1240025695
-龙振湘 1240036717
-徐一笑 1240035180
-Paper
-Konstantin Serebryany, Derek Bruening, Alexander Potapenko, and Dmitry Vyukov. “AddressSanitizer: A Fast Address Sanity Checker.” USENIX ATC, 2012.
-Paper: https://www.usenix.org/system/files/conference/atc12/atc12-final39.pdf
+# CS340: AddressSanitizer replication
 
-Project Goal
-We will reproduce selected findings from the AddressSanitizer paper. Our initial plan is to test whether AddressSanitizer detects a memory error in a small test program and to measure its runtime overhead compared with the same program compiled without AddressSanitizer.
-After reviewing the paper’s figures and tables, we will identify the specific claims and results that our experiments can reasonably compare with. Any differences between the paper’s setup and ours will be recorded.
+**Team:** Tian Chenxi (1240021771), Liu Yuzhe (1240025695), Long Zhenxiang (1240036717), Xu Yixiao (1240035180).
 
-Planned Experiments
-Error detection: Run a test program containing a known memory error with and without AddressSanitizer. Record whether the error is detected and save the diagnostic output.
-Runtime overhead: Run the same workload with and without AddressSanitizer under the same conditions. Repeat each measurement at least three times and report the mean and standard deviation.
-Extension: Change one workload factor, such as input size, while keeping the other experimental conditions fixed. Examine how this affects the measured overhead.
+**Paper:** Konstantin Serebryany, Derek Bruening, Alexander Potapenko, and Dmitry Vyukov, [“AddressSanitizer: A Fast Address Sanity Checker”](https://www.usenix.org/system/files/conference/atc12/atc12-final39.pdf), USENIX ATC 2012.
 
-Reproducibility Plan
-We will add the test programs, build and run commands, workload inputs, and result logs to this repository. We will record the operating system, kernel, compiler, AddressSanitizer version, hardware, and relevant settings. The README will be updated with steps for reproducing the final results.
+## What we tested
 
-Current Status
-The repository and project plan have been created. The paper claims, experimental setup, scripts, and results are still being developed.
+This is a **reduced-scale, partial replication**. The paper reports a 73% average runtime slowdown on SPEC CPU2006 (Figure 2) and a 3.37× aggregate memory increase (Table 1). We ran four original memory-error tests and one synthetic C workload on Ubuntu 24.04.5 LTS in WSL 2, using Clang 18.1.3. Our workload, hardware and ASan settings differ from the paper; our ratios do not reproduce its SPEC aggregate claims.
 
-## Week 1: Replication Scope and Experimental Plan
+The instrumented tests reported heap, stack and global buffer overflows plus heap use-after-free. The clean control exited without an ASan report. At 8,388,608 and 16,777,216 elements, the 29 November fresh-directory run measured 52.7% and 50.6% runtime overhead, respectively (three measured runs per mode and input after a warmup). Peak resident memory ratios were 1.103× and 1.053×. The full results, uncertainty, settings and limitations are in [the English report](docs/final_report.pdf); its editable source is [here](docs/final_report.md).
 
-### Paper Results Selected for Investigation
+## Reproduce
 
-We will investigate two results from Section 4 of the AddressSanitizer paper:
+On 64-bit Ubuntu 24.04 with Python 3, Clang 18 and its ASan runtime installed (`clang-18`, `libclang-rt-18-dev`), copy this repository to a Linux filesystem directory. From the repository root:
 
-1. **Runtime overhead (Figure 2):** The paper reports an average slowdown of 73% for AddressSanitizer on SPEC CPU2006 benchmarks.
-2. **Memory usage (Table 1):** The paper reports an overall memory usage increase of 3.37× for the evaluated benchmarks.
+```bash
+python3 run.py --cc clang-18 --runs 3 --sizes 8388608 16777216
+python3 run_memory.py
+```
 
-These are the paper's results, not results obtained by our group.
+Or run `bash scripts/verify_all.sh` for the same two commands. The scripts create timestamped `results/` directories with compiler output, commands, raw stdout/stderr, individual measurements, summaries and completion markers. The scripts require no external Python packages or benchmark input. The source is original C; `src/detection.c` contains intentionally invalid memory accesses and must be run only for the stated ASan checks. Build output stays in `build/` and is ignored by Git.
 
-### Original Experimental Setup
+## Evidence and limitations
 
-The paper used 64-bit Linux on an HP Z600 workstation with two quad-core Intel Xeon E5620 processors and 24 GB of RAM. It compared AddressSanitizer-instrumented binaries with binaries compiled using regular Clang at `-O2`. The experiments used SPEC CPU2006 benchmarks, 32-byte redzones, disabled stack unwinding during allocation and deallocation, and a quarantine size of zero.
+- Earlier 22 November campaigns and their full raw logs remain under `results/linux_asan/`; each `raw_logs.zip` preserves the original files.
+- The 29 November fresh-directory check is under `results/final_check_2026-11-29/`. Its source files were copied to a new Linux directory and both scripts were run again on the **same machine**. This is not an independent clean-machine reproduction.
+- `docs/final_validation.md` maps each claim to its source logs. `figures/asan_runtime.svg` plots the earlier paired timing results.
+- The paper's SPEC CPU2006 suite, original HP Z600 hardware and exact ASan configuration were not reproduced. The paper's aggregate performance and memory claims therefore remain inconclusive here.
 
-### Planned Reduced-Scale Reproduction
-
-We will first identify a benchmark that we can obtain and run legally in our environment. We will compile the same source code in two configurations: a baseline build and an AddressSanitizer build. We will run each configuration at least three times with the same input and machine settings, retain the raw logs, and calculate the mean and standard deviation of runtime. Where supported by our operating system, we will also measure peak memory usage.
-
-We will compare results using the same units and ratios as the paper. We will not present a small benchmark as a direct reproduction of the paper's SPEC CPU2006 average.
-
-### Deviations to Record Before Running
-
-| Item | Paper setup | Our setup |
-|---|---|---|
-| Hardware | HP Z600; two Intel Xeon E5620 CPUs; 24 GB RAM | To be recorded |
-| Operating system | 64-bit Linux | To be recorded |
-| Compiler | Clang with `-O2` | To be recorded |
-| Workloads | SPEC CPU2006 | To be selected |
-| AddressSanitizer settings | 32-byte redzones; allocation stack unwinding disabled; quarantine size zero | To be recorded |
-| Number of runs | Not stated for each measurement in Section 4 | At least three per configuration |
-
-### Next Steps
-
-1. Record our hardware, operating system, kernel, and compiler versions.
-2. Select and document the benchmark and its input.
-3. Add build and run scripts so another person can repeat the experiment.
-4. Save unmodified run logs and produce a “Paper vs. Ours” table.
-5. Explain every important setup difference and its possible effect on the comparison.
+The group should review the [report](docs/final_report.pdf) and GitHub history before tagging the final version. No final tag is claimed by these files.

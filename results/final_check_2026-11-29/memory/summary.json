@@ -1,0 +1,30 @@
+[
+  {
+    "size": 8388608,
+    "n_per_mode": 3,
+    "VmPeak_kB_baseline_mean": 35464,
+    "VmPeak_kB_baseline_sample_sd": 0.0,
+    "VmPeak_kB_asan_mean": 21474921576,
+    "VmPeak_kB_asan_sample_sd": 0.0,
+    "VmPeak_kB_asan_to_baseline_ratio": 605541.4385292127,
+    "VmHWM_kB_baseline_mean": 34505.333333333336,
+    "VmHWM_kB_baseline_sample_sd": 2.309401076758503,
+    "VmHWM_kB_asan_mean": 38069.333333333336,
+    "VmHWM_kB_asan_sample_sd": 61.10100926607787,
+    "VmHWM_kB_asan_to_baseline_ratio": 1.1032883805402063
+  },
+  {
+    "size": 16777216,
+    "n_per_mode": 3,
+    "VmPeak_kB_baseline_mean": 68232,
+    "VmPeak_kB_baseline_sample_sd": 0.0,
+    "VmPeak_kB_asan_mean": 21474954344,
+    "VmPeak_kB_asan_sample_sd": 0.0,
+    "VmPeak_kB_asan_to_baseline_ratio": 314734.35256184783,
+    "VmHWM_kB_baseline_mean": 67273.33333333333,
+    "VmHWM_kB_baseline_sample_sd": 2.309401076758503,
+    "VmHWM_kB_asan_mean": 70830.66666666667,
+    "VmHWM_kB_asan_sample_sd": 74.22488351848949,
+    "VmHWM_kB_asan_to_baseline_ratio": 1.0528788028936678
+  }
+]

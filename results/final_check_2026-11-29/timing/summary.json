@@ -1,0 +1,40 @@
+[
+  {
+    "size": 8388608,
+    "mode": "baseline",
+    "mean_seconds": 0.8239128183333335,
+    "sample_sd_seconds": 0.0026033551532018907,
+    "runs": 3
+  },
+  {
+    "size": 8388608,
+    "mode": "asan",
+    "mean_seconds": 1.2583487953333332,
+    "sample_sd_seconds": 0.043260926344137224,
+    "runs": 3
+  },
+  {
+    "size": 8388608,
+    "asan_to_baseline_ratio": 1.527283915643898,
+    "overhead_percent": 52.728391564389796
+  },
+  {
+    "size": 16777216,
+    "mode": "baseline",
+    "mean_seconds": 1.6426298020000019,
+    "sample_sd_seconds": 0.008089107358071607,
+    "runs": 3
+  },
+  {
+    "size": 16777216,
+    "mode": "asan",
+    "mean_seconds": 2.474536562666666,
+    "sample_sd_seconds": 0.024927572364397722,
+    "runs": 3
+  },
+  {
+    "size": 16777216,
+    "asan_to_baseline_ratio": 1.506448111226137,
+    "overhead_percent": 50.644811122613696
+  }
+]
